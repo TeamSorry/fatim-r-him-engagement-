@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fatimə & Rəhim | Nişan</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+
+<style>
+body{font-family:Inter,sans-serif;background:#f8f4f0;}
+.title-font{font-family:'Playfair Display',serif;}
+.hero{
+  background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.6)),
+  url('https://picsum.photos/id/1015/2000/1200');
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-align:center;
+}
+.countdown-number{font-size:3rem;font-weight:700;line-height:1;}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+<p class="text-xl tracking-[4px] mb-4">ENGAGEMENT</p>
+<h1 class="title-font text-7xl md:text-8xl font-light tracking-wider">Fatimə & Rəhim</h1>
+<p class="mt-12 text-5xl font-light">25 İyun 2026</p>
+<a href="#countdown" class="mt-24 text-lg flex items-center gap-3 hover:text-rose-200 transition">
+Aşağı sürüşdürün <i class="fas fa-chevron-down animate-bounce"></i>
+</a>
+</section>
+
+<!-- Music Player -->
+<div class="fixed bottom-6 right-6 z-50">
+<button onclick="toggleMusic()" class="bg-white/90 hover:bg-white text-rose-600 px-6 py-3 rounded-full shadow-lg flex items-center gap-2 transition">
+<i class="fas fa-music"></i> <span id="musicText">Mahnını çal</span>
+</button>
+</div>
+<audio id="bgMusic" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Countdown -->
+<section id="countdown" class="py-20 bg-rose-50 text-center">
+<h2 class="text-4xl title-font mb-12">Nişana qalan vaxt</h2>
+<div class="grid grid-cols-4 gap-8 max-w-lg mx-auto">
+<div><div id="days" class="countdown-number text-rose-600">00</div>GÜN</div>
+<div><div id="hours" class="countdown-number text-rose-600">00</div>SAAT</div>
+<div><div id="minutes" class="countdown-number text-rose-600">00</div>DƏQ</div>
+<div><div id="seconds" class="countdown-number text-rose-600">00</div>SAN</div>
+</div>
+</section>
+
+<!-- Program / VaxT -->
+<section class="py-20 bg-white px-6">
+<div class="max-w-2xl mx-auto">
+<h2 class="text-4xl text-center mb-12">Proqram</h2>
+<div class="space-y-8 text-lg">
+<div class="flex justify-between border-b pb-3"><span class="font-semibold">18:00</span><span>Qonaqların qarşılanması</span></div>
+<div class="flex justify-between border-b pb-3"><span class="font-semibold">19:00</span><span>Üzüklərin taxılması</span></div>
+<div class="flex justify-between border-b pb-3"><span class="font-semibold">20:00</span><span>İlk rəqs</span></div>
+<div class="flex justify-between border-b pb-3"><span class="font-semibold">21:00</span><span>Tort kəsimi</span></div>
+</div>
+</div>
+</section>
+
+<!-- Dress Code / Geyim -->
+<section class="py-20 bg-gray-900 text-white text-center px-6">
+<div class="max-w-3xl mx-auto">
+<h2 class="text-4xl mb-8">Dress Code</h2>
+<p class="text-2xl mb-10">Formal / Elegant</p>
+<div class="grid md:grid-cols-2 gap-10 text-left max-w-md mx-auto">
+<div>
+<h3 class="text-xl font-bold mb-2">Xanımlar</h3>
+<p>Axşam libası, zərif tonlar</p>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-2">Bəylər</h3>
+<p>Kostyum, klassik ayaqqabı</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Məkan (Google Maps) -->
+<section class="py-20 bg-white px-6 text-center">
+<div class="max-w-2xl mx-auto">
+<h2 class="text-4xl title-font mb-6">Məkan</h2>
+<p class="text-3xl font-semibold text-rose-600">Saphire Restoran</p>
+<p class="mt-4 text-gray-600">Baku • 25 İyun 2026</p>
+<a href="https://www.google.com/maps?q=Saphire+Restoran+Baku" target="_blank" class="inline-block mt-8 bg-rose-600 text-white px-8 py-4 rounded-full hover:bg-rose-700 transition">
+📍 Xəritədə Aç
+</a>
+</div>
+</section>
+
+<!-- RSVP -->
+<section class="py-20 bg-rose-50 px-6 text-center">
+<div class="max-w-md mx-auto">
+<h2 class="text-4xl title-font mb-10">Cavabınızı gözləyirik <span id="guest-count" class="text-lg text-gray-700">(0 qonaq)</span></h2>
+<input type="text" id="guestName" placeholder="Adınız" class="w-full p-4 border rounded-2xl mb-4 text-lg">
+<select id="rsvp" class="w-full p-4 border rounded-2xl text-lg mb-8">
+<option value="">Seçim edin...</option>
+<option value="yes">Gələcəyəm ❤️</option>
+<option value="no">Gələ bilməyəcəm</option>
+</select>
+<button onclick="sendRSVP()" class="w-full bg-rose-600 text-white py-5 rounded-2xl text-xl hover:bg-rose-700">Cavabı göndər</button>
+</div>
+</section>
+
+<!-- Ürək sözləri / Guestbook -->
+<section class="py-20 bg-white px-6 text-center">
+<div class="max-w-3xl mx-auto">
+<h2 class="text-4xl title-font mb-12">Ürək Sözləri</h2>
+<input type="text" id="msgName" placeholder="Adınız" class="w-full p-4 border rounded-2xl mb-4 text-lg">
+<textarea id="message" rows="4" class="w-full p-6 border rounded-3xl mb-6 text-lg" placeholder="Ürək sözünüzü yazın..."></textarea>
+<button onclick="sendMessage()" class="bg-gray-900 text-white px-12 py-4 rounded-2xl hover:bg-black">Göndər</button>
+<div id="messages" class="space-y-10 mt-12"></div>
+</div>
+</section>
+
+<!-- Admin Panel -->
+<section class="bg-gray-100 py-12 px-6 text-center">
+<h2 class="text-3xl mb-6">Admin Panel</h2>
+<input type="text" id="adminUser" placeholder="user" class="border p-2 rounded mr-2">
+<input type="password" id="adminPass" placeholder="pass" class="border p-2 rounded mr-2">
+<button onclick="loginAdmin()" class="bg-rose-600 text-white px-4 py-2 rounded">Login</button>
+<div id="adminPanel" class="mt-6 hidden"></div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12 text-center">
+<p class="text-2xl title-font">Fatimə & Rəhim</p>
+<p class="mt-3 text-rose-400">25 İyun 2026 • Allah sevginizi qorusun ❤️</p>
+</footer>
+
+<!-- Scripts -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+// Firebase Config
+const firebaseConfig = {
+apiKey:"AIzaSyCLys0h75HommuE4AoKXyVJBxV2tjIUUP8",
+authDomain:"fatime-rehim-engagement.firebaseapp.com",
+projectId:"fatime-rehim-engagement",
+storageBucket:"fatime-rehim-engagement.firebasestorage.app",
+messagingSenderId:"702872388168",
+appId:"1:702872388168:web:4b9434c7780130eae50e7d"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// Music
+const audio=document.getElementById("bgMusic");
+let playing=false;
+window.toggleMusic=()=>{
+if(playing){audio.pause();}else{audio.play();}
+playing=!playing;
+document.getElementById("musicText").innerText=playing?"Dayandır":"Mahnını çal";
+};
+window.addEventListener("click",()=>{audio.play().catch(()=>{});},{once:true});
+
+// Countdown
+const target=new Date("2026-06-25T18:00:00").getTime();
+setInterval(()=>{
+const now=new Date().getTime();
+const diff=target-now;
+document.getElementById("days").textContent=String(Math.floor(diff/(1000*60*60*24))).padStart(2,'0');
+document.getElementById("hours").textContent=String(Math.floor((diff%(1000*60*60*24))/(1000*60*60))).padStart(2,'0');
+document.getElementById("minutes").textContent=String(Math.floor((diff%(1000*60*60))/(1000*60))).padStart(2,'0');
+document.getElementById("seconds").textContent=String(Math.floor((diff%(1000*60))/1000)).padStart(2,'0');
+},1000);
+
+// RSVP
+window.sendRSVP=async()=>{
+const name=document.getElementById("guestName").value||"Qonaq";
+const val=document.getElementById("rsvp").value;
+if(!val){alert("Zəhmət olmasa seçim edin."); return;}
+await addDoc(collection(db,"rsvp"),{name,answer:val,time:Date.now()});
+document.getElementById("guestName").value="";
+document.getElementById("rsvp").value="";
+};
+
+// Messages
+window.sendMessage=async()=>{
+const name=document.getElementById("msgName").value||"Qonaq";
+const text=document.getElementById("message").value;
+if(!text){alert("Zəhmət olmasa mesaj yazın."); return;}
+await addDoc(collection(db,"messages"),{name,text,time:Date.now()});
+document.getElementById("msgName").value="";
+document.getElementById("message").value="";
+};
+
+// Real-time
+const msgQuery=query(collection(db,"messages"),orderBy("time","desc"));
+const rsvpQuery=query(collection(db,"rsvp"),orderBy("time","desc"));
+
+onSnapshot(msgQuery,snap=>{
+const box=document.getElementById("messages");
+const admin=document.getElementById("adminPanel");
+box.innerHTML="";
+if(admin.classList.contains("hidden")==false) admin.innerHTML="";
+snap.forEach(d=>{
+const x=d.data();
+box.innerHTML+=`<div class="bg-rose-50 p-3 rounded"><strong>${x.name}</strong>: ${x.text}</div>`;
+if(admin.classList.contains("hidden")==false){
+admin.innerHTML+=`<div class="bg-white p-2 m-2 flex justify-between items-center"><span><strong>${x.name}</strong>: ${x.text}</span><button class="bg-red-500 text-white px-2 rounded" onclick="deleteMessage('${d.id}')">Sil</button></div>`;
+}
+});
+});
+
+onSnapshot(rsvpQuery,snap=>{
+document.getElementById("guest-count").innerText=`(${snap.size} qonaq)`;
+});
+
+// Admin
+window.loginAdmin=()=>{
+const u=document.getElementById("adminUser").value;
+const p=document.getElementById("adminPass").value;
+if(u==="admin" && p==="123456"){
+document.getElementById("adminPanel").classList.remove("hidden");
+alert("Welcome admin");
+}else{alert("Yanlış giriş");}
+};
+window.deleteMessage=async(id)=>{await deleteDoc(doc(db,"messages",id));};
+</script>
+
+</body>
+</html>
